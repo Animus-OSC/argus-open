@@ -1,11 +1,13 @@
 # Implementation status
 
-Initial public repository bootstrap. Source: committed synthetic R&D candidate a540846331c2dedf0124c0c9d94d246dd5440d6c, exported without its Git history and with the public Go module path.
+Public experimental core. Production/beta: NO-GO.
 
-- IMPLEMENTED: synthetic CLI, fake model, closed operation catalog, fixed-fixture Linux worker, local ledger, hash-bound receipt, optional caller-supplied Temporal adapter.
-- OPEN / FAIL: strict receipt JSON contract, including null normalization. No unpublished foreign-owner receipt diff was copied.
-- BLOCKED: authenticated worker/artifact provenance, arbitrary projects, tenant/hostile-code isolation, distributed fencing, reconciliation and host-wide quota guarantees.
-- NOT_RUN: live Ollama, MCP/Cloud services, full project audit, provider runner allocation, DataLab service E2E, production and general model/hardware compatibility.
-- NEW REPOSITORIES: structure and boundaries only; not a release, deployment or commercial-service availability claim.
+- IMPLEMENTED: synthetic CLI/fake model/closed operation catalog/fixed-fixture worker, local ledger and optional caller-supplied Temporal adapter.
+- IMPLEMENTED: strict receipt JSON contract and permanent wire/schema regressions; unkeyed hashes still do not authenticate producers.
+- IMPLEMENTED: local audit finalization of a pinned expected plan, caller observations and bounded artifact integrity.
+- IMPLEMENTED: separate datalab-sdk-unit/v1 profile for one reviewed public SDK commit and 33 unit test identities, with automatic audit.md. This is local client/mock/file-I/O testing, not DataLab service/ML/userspace E2E.
+- BLOCKED: authenticated worker/artifact provenance, arbitrary or hostile projects, multi-tenant isolation, distributed fencing/reconciliation, durable recovery and host-wide quotas.
+- NOT_RUN / NOT_IMPLEMENTED: live Ollama, network SDK/MCP/Cloud services, hosted provider admission/compatibility, DataLab service E2E, production and general model/hardware compatibility.
+- REPOSITORY BOUNDARIES: private optional modules do not supply missing core permissions; the pinned SDK PR18 candidate remains explicitly unmerged/unreleased.
 
-Actual public-head checks and source hashes belong in the bootstrap evidence. Historical private R&D checks are not evidence for the renamed public module.
+Clean-source tests and exact source hashes belong to their PR evidence. Local profile PASS is scoped to the reviewed unit suite. See [implementation plan](IMPLEMENTATION-PLAN.md), [audit contract](AUDIT-CONTRACT.md) and [SDK unit profile](SDK-UNIT-PROFILE.md).
